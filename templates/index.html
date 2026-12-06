@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des personnes</title>
+    <!-- le css est dans le dossier static (slide 115), url_for genere le lien (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur">
+
+        <!-- tableau des personnes, les lignes sont generees par jinja (slides 136-140) -->
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- boucle for de jinja sur la liste persons (slides 136-140) -->
+                {% for p in persons %}
+                <tr>
+                    <!-- loop.index donne le numero de la ligne, il commence a 1 -->
+                    <td>{{ loop.index }}</td>
+                    <!-- double accolades pour afficher une valeur (slide 128) -->
+                    <td>{{ p.nom }}</td>
+                    <td>{{ p.prenom }}</td>
+                    <td>{{ p.points }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- resume : nombre de lignes et total des points, variables passees par app.py (slide 126) -->
+        <div id="resume">
+            <span id="lignes">{{ lignes }} ligne(s)</span>
+            <span id="points">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- boutons de controle, chaque lien appelle une route flask (slides 105-108) -->
+        <div id="boutons">
+            <a class="btn btn-console" href="/dataJson">Console Tableau</a>
+            <a class="btn btn-supprimer" href="/formDelete">Supprimer</a>
+            <a class="btn btn-ajouter" href="/formAdd">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>

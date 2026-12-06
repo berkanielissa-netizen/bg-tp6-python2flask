@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <!-- lien vers le css du dossier static (slide 115) avec jinja (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur formulaire">
+        <!-- action = la route qui recupere les donnees (slide 121), method = POST (slide 131) -->
+        <form action="/addPerson" method="POST">
+            <!-- les attributs name sont les cles lues avec request.form dans app.py (slide 132) -->
+            <p>
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" name="nom">
+            </p>
+            <p>
+                <label for="prenom">Prénom:</label>
+                <input type="text" id="prenom" name="prenom">
+            </p>
+            <p>
+                <label for="points">Points:</label>
+                <input type="text" id="points" name="points">
+            </p>
+
+            <!-- condition jinja : on affiche l'erreur seulement si app.py en a passe une (slide 128) -->
+            {% if erreur %}
+            <p class="erreur">{{ erreur }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn btn-bleu">Ajouter</button>
+            <!-- le bouton annuler retourne a la route "/" -->
+            <a class="btn btn-bleu" href="/">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>

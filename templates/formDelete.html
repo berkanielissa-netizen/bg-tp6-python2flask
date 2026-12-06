@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <!-- lien vers le css du dossier static (slide 115) avec jinja (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur formulaire">
+        <!-- action = route /deletePerson (slide 121), method = POST (slide 131) -->
+        <form action="/deletePerson" method="POST">
+            <!-- name="id" est la cle lue avec request.form["id"] dans app.py (slide 132) -->
+            <p>
+                <label for="id">ID:</label>
+                <input type="text" id="id" name="id">
+            </p>
+
+            <!-- condition jinja : on affiche l'erreur si app.py en a passe une (slide 128) -->
+            {% if erreur %}
+            <p class="erreur">{{ erreur }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn btn-bleu">Supprimer</button>
+            <!-- le bouton annuler retourne a la route "/" -->
+            <a class="btn btn-bleu" href="/">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>
